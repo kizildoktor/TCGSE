@@ -10,7 +10,7 @@ import
 } from "@/types/tcg";
 
 //Fetch 160 cards per API call (these will be 10 clean UI pages of 16 cards each)
-const YGO_API_BATCH_SIZE: number = 16;
+const YGO_API_BATCH_SIZE: number = 160;
 
 //Raw YGOPRODeck sub-shape for card artwork URLs.
 interface YGOPRODeckCardImage
@@ -45,11 +45,11 @@ interface YGOPRODeckCard
     type: string;
     desc: string;
     race: string;
-    attirbute?: string;
+    attribute?: string;
     level?: number;
     atk?: number;
     def?: number;
-    card_image?: YGOPRODeckCardImage [];
+    card_images?: YGOPRODeckCardImage [];
     card_prices?: YGOPRODeckPrice [];
     banlist_info?: YGOPRODeckBanlistInfo;
 }
@@ -58,7 +58,7 @@ interface YGOPRODeckCard
 interface YGOPRODeckMeta
 {
     current_rows: number;
-    total_arrows: number;
+    total_rows: number;
     rows_remaining: number;
     total_pages: number;
     pages_remaining: number;
@@ -138,7 +138,7 @@ function translateYugiohLegalities (rawBanlist?: YGOPRODeckBanlistInfo): YugiohL
 //Translates a single raw YGOPRODeck card into the clean YugiohCard shape.
 function translateYugiohCard (card: YGOPRODeckCard): YugiohCard
 {
-    const imageUrl: string = card.card_image?.[0]?.image_url || '';
+    const imageUrl: string = card.card_images?.[0]?.image_url || '';
 
     let prices: YugiohPrices;
     let legalities: YugiohLegalities;
@@ -153,7 +153,7 @@ function translateYugiohCard (card: YGOPRODeckCard): YugiohCard
         game: 'yugioh',
         cardType: card.type,
         race: card.race,
-        attribute: card.attirbute ?? null,
+        attribute: card.attribute ?? null,
         level: card.level ?? null,
         atk: card.atk ?? null,
         def: card.def ?? null,
@@ -197,9 +197,56 @@ export default async function handler
     const cleanQuery: string = rawQuery.trim();
     const encodedQuery: string = encodeURIComponent (cleanQuery);
     const offset: number = (apiPage - 1) * YGO_API_BATCH_SIZE;
-    const ygoURL: string = 'https://db.ygoprodeck.com/api/v7cardinfo.php?fname=${encodedQuery}&num=${YGO_API_BATCH_SIZE}&offset=${offset}';
+    const ygoURL: string = `https://db.ygoprodeck.com/api/v7/cardinfo.php?fname=${encodedQuery}&num=${YGO_API_BATCH_SIZE}&offset=${offset}`;
     
     let ygoRes: Response;
     let rawData: YGOPRODeckListResponse;
-    let translateCards: YugiohCard [];
+    let translatedCards: YugiohCard [];
+
+    try 
+    {
+        ygoRes = await fetchFromYGOPRODeck (ygoURL);
+
+        //YGOPRODeck returns HTTP 400 when a fuzzy search finds zero matching cards.
+        if (ygoRes.status === 400)
+        {
+            const emptyResult: SearchAPIResponse <YugiohCard> = 
+            {
+                cards: [],
+                totalCards: 0,
+                hasMore: false,
+                apiPage: apiPage
+            };
+
+            res.status(200).json(emptyResult);
+            return;
+        }
+
+        if (!ygoRes.ok)
+        {
+            res.status(ygoRes.status).json({ error: 'Failed to fetch cards from YGOPRODeck!' });
+            return;
+        }
+
+        rawData = await parseYGOPRODeckJSON (ygoRes);
+        translatedCards = translateYugiohCardList (rawData.data);
+
+        const totalCards: number = rawData.meta?.total_rows ?? translatedCards.length;
+        const hasMore: boolean = (rawData.meta?.rows_remaining ?? 0) > 0;
+
+        const successResult: SearchAPIResponse <YugiohCard> = 
+        {
+            cards: translatedCards,
+            totalCards: totalCards,
+            hasMore: hasMore,
+            apiPage: apiPage
+        };
+
+        res.status(200).json(successResult);
+    }
+    catch (error: unknown)
+    {
+        console.error ('Yu-Gi-Oh! search API error: ', error);
+        res.status(500).json({ error: 'Internal server error while seraching Yu-Gi-Oh! cards!' });
+    }
 }

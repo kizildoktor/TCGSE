@@ -3,6 +3,7 @@ import Link from "next/link";
 import GameSwitcher from "@/comps/gameSwitcher";
 import SelectGamePrompt from "@/comps/search/selectGamePrompt";
 import MagicSearch from "@/comps/search/magicSearch";
+import YugiohSearch from "@/comps/search/yugiohSearch";
 import { useGameContext } from "@/context/gameContext";
 
 export default function Search (): React.ReactElement
@@ -16,7 +17,7 @@ export default function Search (): React.ReactElement
         if (selectedGame === 'magic') return <MagicSearch />;
         if (selectedGame === 'pokemon') return <p>Pokemon Search coming up next...</p>;
         
-        return <p>Yu-Gi-Oh! Search coming up next...</p>
+        return <YugiohSearch />;
     }
 
     return (
