@@ -1,0 +1,72 @@
+.header
+{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #16181d;
+    border-bottom: 1px solid #2b2f3a;
+}
+
+.navbar
+{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.brand
+{
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.navList
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navItem
+{
+    margin: 0;
+}
+
+.navLink
+{
+    color: #c7cdd8;
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover
+    {
+        color: #ffffff;
+        background-color: #252934;
+    }
+}
+
+.activeLink
+{
+    color: #ffffff;
+    background-color: #2f3646;
+    font-weight: 600;
+}
+
+.switcherSlot
+{
+    display: flex;
+    align-items: center;
+}

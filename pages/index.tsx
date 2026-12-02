@@ -12,10 +12,6 @@ export default function Home (): React.ReactElement
 
             <div id="home" className={styles.homePage}>THIS IS THE HOME PAGE</div>
 
-            <GameSwitcher />
-            <p>Active Game: {selectedGame ?? 'None'}</p>
-            <Link href='/search'>Go to Search</Link>
-
         </main>
     )
 }

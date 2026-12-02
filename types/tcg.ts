@@ -55,15 +55,38 @@ export interface MagicCard extends BaseCard
     legalities: MagicLegalities;
 }
 
+//Format legality states for Pokemon TCG formats.
+export type PokemonLegalityStatus = 'legal' | 'banned' | 'not_legal';
+
+//Normalized market prices from TCGplayer (USD) and Cardmarket (EUR), formatted to 2 decimals or null.
+export interface PokemonPrices
+{
+    normal: string | null;
+    holofoil: string | null;
+    reverseHolofoil: string | null;
+    cardmarketTrend: string | null;
+}
+
+//Format legalities tracked by the Pokemon TCG API.
+export interface PokemonLegalities
+{
+    standard: PokemonLegalityStatus;
+    expanded: PokemonLegalityStatus;
+    unlimited: PokemonLegalityStatus;
+}
+
 //Translated card structure returned by /api/search/pokemon.
 export interface PokemonCard extends BaseCard
 {
     game: 'pokemon';
-    hp: string | null;
-    types: string[];
     supertype: string;
+    subtypes: string [];
+    hp: string | null;
+    types: string [];
     setName: string;
     rarity: string | null;
+    prices: PokemonPrices;
+    legalities: PokemonLegalities;
 }
 
 //The four possible banlist statuses for a yugioh card in any format.
