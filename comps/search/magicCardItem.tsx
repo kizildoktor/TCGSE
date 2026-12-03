@@ -1,4 +1,5 @@
 import { MagicCard, MagicLegalityStatus } from "@/types/tcg";
+import CardActions from "../cardActions";
 
 interface MagicCardItemProps
 {
@@ -70,6 +71,8 @@ export default function MagicCardItem ({ card }: MagicCardItemProps): React.Reac
                     <li>Timeless: {formatLegality (legalities.timeless)}</li>
                 </ul>
             </div>
+
+            <CardActions card={card} />
 
         </article>
     )

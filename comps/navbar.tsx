@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { NextRouter, useRouter } from 'next/router';
 import GameSwitcher from './gameSwitcher';
+import { useAuthContext } from '@/context/authContext';
 
 //Represents a single navigation link in the top bar.
 interface NavLinkItem
@@ -18,7 +19,6 @@ const NAV_LINKS: NavLinkItem [] =
     { href: '/search', label: 'Search' },
     { href: '/collection', label: 'Collection' },
     { href: '/cart', label: 'Cart' },
-    { href: '/login', label: 'Login' },
     { href: '/feedback', label: 'Feedback' }
 ]
 
@@ -26,12 +26,18 @@ const NAV_LINKS: NavLinkItem [] =
 export default function Navbar (): React.ReactElement
 {
     const router: NextRouter = useRouter ();
+    const { username, logoutUser } = useAuthContext ();
+
+    //Handler for a logout button.
+    function handleLogoutClick (): void
+    {
+        logoutUser ();
+    }
 
     function renderNavLink (item: NavLinkItem): React.ReactElement
     {
         const isActive: boolean = router.pathname === item.href;
         const linkClass: string = isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink;
-
 
         return (
             <li key={item.href} className={styles.navItem}>
@@ -55,6 +61,32 @@ export default function Navbar (): React.ReactElement
 
                 <ul className={styles.navList}>
                     {NAV_LINKS.map (renderNavLink)}
+
+                    {
+                        username === null ?
+                        (
+                            <li className={styles.navItem}>
+                                <Link
+                                    href='/login'
+                                    className={router.pathname === '/login' ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
+                                    aria-current={router.pathname === '/login' ? 'page' : undefined}
+                                >
+                                    Login
+                                </Link>
+                            </li>
+                        ) : 
+                        (
+                            <li className={styles.navItem}>
+                                <button
+                                    type={'button'}
+                                    onClick={handleLogoutClick}
+                                    className={styles.navLink}
+                                >
+                                    Logout ({ username })
+                                </button>
+                            </li>
+                        )
+                    }
                 </ul>
 
                 <div className={styles.switcherSlot}>

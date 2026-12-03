@@ -1,5 +1,6 @@
 import React from "react";
 import { YugiohCard, YugiohLegalityStatus } from "@/types/tcg";
+import CardActions from "../cardActions";
 
 //Props accepted by the YugiohCardItem component.
 interface YugiohCardItemProps
@@ -93,6 +94,9 @@ export default function YugiohCardItem ({ card }: YugiohCardItemProps): React.Re
                     </ul>
                 </div>
             </div>
+
+            <CardActions card={card} />
+
         </article>
     )
 }

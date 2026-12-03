@@ -1,5 +1,6 @@
 import React from "react";
 import { PokemonCard, PokemonLegalityStatus } from "@/types/tcg";
+import CardActions from "../cardActions";
 
 //Props accepted by the PokemonCardItem component.
 interface PokemonCardItemProps
@@ -91,6 +92,9 @@ export default function PokemonCardItem ({ card }: PokemonCardItemProps): React.
                     </ul>
                 </div>
             </div>
+
+            <CardActions card={card} />
+
         </article>
     )
 }

@@ -158,3 +158,22 @@ export interface APIErrorResponse
 {
     error: string;
 }
+
+//Card snapshot stored in TCGSE_Collection and TCGSE_Cart.
+export interface SavedCardItem
+{
+    username: string;
+    cardId: string;
+    game: ActiveGame;
+    name: string;
+    imageUrl: string;
+    price: number;
+    quantity: number;
+    addedAt: string;
+}
+
+//Response returned by GET /api/collection and GET /api/cart.
+export interface CardListResponse
+{
+    items: SavedCardItem [];
+}
