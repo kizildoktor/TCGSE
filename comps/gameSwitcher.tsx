@@ -1,3 +1,4 @@
+import styles from '@/styles/gameSwitcher.module.scss';
 import { useGameContext } from "@/context/gameContext";
 
 //Reusable 4-state selector component that updates the active game across the webapp.
@@ -28,7 +29,7 @@ export default function GameSwitcher (): React.ReactElement
     }
 
     return (
-        <section aria-label='Game Switcher'>
+        <section aria-label='Game Switcher' className={styles.switcher}>
 
             <button
                 type='button'

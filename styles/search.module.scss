@@ -1,0 +1,39 @@
+.searchPageContainer
+{
+    max-width: var(--container-max);
+    width: 100%;
+    min-height: calc(100vh - 68px);
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    > section[aria-label='Game Switcher']
+    {
+        align-self: flex-start;
+    }
+}
+
+.searchPage
+{
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-text);
+}
+
+@media (max-width: 640px)
+{
+    .searchPageContainer
+    {
+        padding: 1.5rem 1rem 3rem;
+        gap: 1.25rem;
+
+        > section[aria-label='Game Switcher']
+        {
+            align-self: stretch;
+        }
+    }
+}

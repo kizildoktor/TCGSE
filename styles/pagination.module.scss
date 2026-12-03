@@ -1,0 +1,99 @@
+.pagination
+{
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button
+    {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0.45rem 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-surface);
+        border: 1.5px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        color: var(--color-text);
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1;
+        transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+
+        &:hover:not(:disabled)
+        {
+            background-color: var(--color-primary-soft);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        &:focus-visible
+        {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        &:disabled:not([aria-current='page'])
+        {
+            background-color: var(--color-surface-muted);
+            border-color: var(--color-border);
+            color: var(--color-text-muted);
+            opacity: 0.6;
+        }
+
+        &[aria-current='page']
+        {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--color-surface);
+            font-weight: 700;
+            opacity: 1;
+            cursor: default;
+        }
+
+        &:first-of-type,
+        &:last-of-type
+        {
+            padding: 0.45rem 1.1rem;
+        }
+    }
+
+    p
+    {
+        flex-basis: 100%;
+        margin-top: 0.35rem;
+        text-align: center;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+    }
+}
+
+@media (max-width: 480px)
+{
+    .pagination
+    {
+        gap: 0.35rem;
+
+        button
+        {
+            min-width: 36px;
+            min-height: 36px;
+            padding: 0.4rem 0.65rem;
+            font-size: 0.85rem;
+
+            &:first-of-type,
+            &:last-of-type
+            {
+                padding: 0.4rem 0.85rem;
+            }
+        }
+    }
+}

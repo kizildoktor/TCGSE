@@ -1,3 +1,4 @@
+import styles from '@/styles/feedback.module.scss';
 import React, { ChangeEvent, SubmitEvent, useEffect, useState } from 'react';
 import { useAuthContext } from '@/context/authContext';
 import type { FeedbackEntry } from '@/pages/api/feedback';
@@ -164,7 +165,7 @@ export default function Feedback (): React.ReactElement
     }
 
     return (
-        <main>
+        <main className={styles.feedbackPage}>
             <h1>Feedback</h1>
             <p>Share bugs, suggestions or thoughts about TCG Search Engine.</p>
 

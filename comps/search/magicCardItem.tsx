@@ -1,3 +1,4 @@
+import styles from '@/styles/cardItem.module.scss';
 import { MagicCard, MagicLegalityStatus } from "@/types/tcg";
 import CardActions from "../cardActions";
 
@@ -28,7 +29,7 @@ export default function MagicCardItem ({ card }: MagicCardItemProps): React.Reac
     const { prices, legalities } = card;
 
     return (
-        <article>
+        <article className={styles.cardItem}>
             {
                 card.imageUrl ? 
                 (

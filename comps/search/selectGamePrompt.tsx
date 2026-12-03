@@ -1,3 +1,4 @@
+import styles from '@/styles/selectGamePrompt.module.scss';
 import { useGameContext } from "@/context/gameContext";
 
 //Empty state component rendered on /search when no game is currently selected.
@@ -23,7 +24,7 @@ export default function SelectGamePrompt(): React.ReactElement
     }
 
     return (
-        <section aria-label='Select a Game'>
+        <section aria-label='Select a Game' className={styles.prompt}>
 
             <h2>Select a Trading Card Game</h2>
             <p>Choose a game to start searching cards.</p>

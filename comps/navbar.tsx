@@ -19,6 +19,7 @@ const NAV_LINKS: NavLinkItem [] =
     { href: '/search', label: 'Search' },
     { href: '/collection', label: 'Collection' },
     { href: '/cart', label: 'Cart' },
+    { href: '/about', label: 'About' },
     { href: '/feedback', label: 'Feedback' }
 ]
 
@@ -88,10 +89,6 @@ export default function Navbar (): React.ReactElement
                         )
                     }
                 </ul>
-
-                <div className={styles.switcherSlot}>
-                    <GameSwitcher />
-                </div>
             </nav>
         </header>
     )

@@ -1,3 +1,4 @@
+import styles from '@/styles/collection.module.scss';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuthContext } from '@/context/authContext';
@@ -207,13 +208,13 @@ export default function Collection (): React.ReactElement
 
     if (!isAuthLoaded)
     {
-        return <main><p>Loading account...</p></main>;
+        return <main className={styles.collectionPage}><p>Loading account...</p></main>;
     }
 
     if (!username)
     {
         return (
-            <main>
+            <main className={styles.collectionPage}>
                 <h1>My Collection</h1>
                 <p>You need to log in to view and manage your card collection.</p>
                 <Link href='/login'>Go to Login</Link>
@@ -297,7 +298,7 @@ export default function Collection (): React.ReactElement
     }
 
     return (
-        <main>
+        <main className={styles.collectionPage}>
             <h1>{username}&apos;s Collection</h1>
 
             <div>

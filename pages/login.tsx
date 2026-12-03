@@ -84,7 +84,7 @@ export default function Login (): React.ReactElement
     if (username)
     {
         return (
-            <main>
+            <main className={styles.loginPage}>
                 <h1>Account</h1>
                 <p>You are currently logged in as <strong>{username}</strong>.</p>
                 <button type='button' onClick={logoutUser}>
@@ -95,7 +95,7 @@ export default function Login (): React.ReactElement
     }
 
     return (
-        <main>
+        <main className={styles.loginPage}>
             <h1>{mode === 'login' ? 'Log In' : 'Create Account'}</h1>
 
             <form onSubmit={handleSubmit}>

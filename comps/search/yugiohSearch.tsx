@@ -1,3 +1,4 @@
+import styles from '@/styles/gameSearch.module.scss';
 import { ChangeEvent, SubmitEvent, useState } from "react";
 import { useGameContext } from "@/context/gameContext";
 import Pagination from '@/comps/pagination'; 
@@ -206,7 +207,7 @@ export default function YugiohSearch (): React.ReactElement
     visibleCards = sliceCardsForPage(yugiohCache.cards, yugiohCache.currentPage, CARDS_PER_PAGE);
 
     return (
-        <section aria-label='Yugioh Card Search'>
+        <section aria-label='Yugioh Card Search' className={styles.searchSection}>
 
             <h2>Yu-Gi-Oh!</h2>
 

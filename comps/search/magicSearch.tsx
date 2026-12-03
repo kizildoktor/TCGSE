@@ -1,3 +1,4 @@
+import styles from '@/styles/gameSearch.module.scss';
 import { ChangeEvent, SubmitEvent, useState } from "react";
 import { useGameContext } from "@/context/gameContext";
 import Pagination from '@/comps/pagination'; 
@@ -206,7 +207,7 @@ export default function MagicSearch (): React.ReactElement
     visibleCards = sliceCardsForPage(magicCache.cards, magicCache.currentPage, CARDS_PER_PAGE);
 
     return (
-        <section aria-label='Magic Card Search'>
+        <section aria-label='Magic Card Search' className={styles.searchSection}>
 
             <h2>Magic: The Gathering Search</h2>
 

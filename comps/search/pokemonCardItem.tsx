@@ -1,3 +1,4 @@
+import styles from '@/styles/cardItem.module.scss';
 import React from "react";
 import { PokemonCard, PokemonLegalityStatus } from "@/types/tcg";
 import CardActions from "../cardActions";
@@ -30,7 +31,7 @@ export default function PokemonCardItem ({ card }: PokemonCardItemProps): React.
     const hasTypes: boolean = card.types.length > 0;
 
     return (
-        <article>
+        <article className={styles.cardItem}>
             <div>
                 {
                     card.imageUrl ?

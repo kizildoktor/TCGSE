@@ -1,3 +1,4 @@
+import styles from '@/styles/cardItem.module.scss';
 import React from "react";
 import { YugiohCard, YugiohLegalityStatus } from "@/types/tcg";
 import CardActions from "../cardActions";
@@ -30,7 +31,7 @@ export default function YugiohCardItem ({ card }: YugiohCardItemProps): React.Re
     const hasCombatStats: boolean = card.atk !== null || card.def !== null;
 
     return (
-        <article>
+        <article className={styles.cardItem}>
             <div>
                 {
                     card.imageUrl ?

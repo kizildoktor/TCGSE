@@ -1,3 +1,5 @@
+import styles from '@/styles/pagination.module.scss';
+
 //Props accepted by the reusable Pagination bar.
 export interface PaginationProps
 {
@@ -128,7 +130,7 @@ export default function Pagination
     }
 
     return (
-        <nav aria-label='Search Results Pagination'>
+        <nav aria-label='Search Results Pagination' className={styles.pagination}>
             
             <button
                 type='button'

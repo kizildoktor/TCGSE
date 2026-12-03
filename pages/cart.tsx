@@ -1,3 +1,4 @@
+import styles from '@/styles/cart.module.scss';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuthContext } from '@/context/authContext';
@@ -268,13 +269,13 @@ export default function Cart (): React.ReactElement
 
     if (!isAuthLoaded)
     {
-        return <main><p>Loading account...</p></main>;
+        return <main className={styles.cartPage}><p>Loading account...</p></main>;
     }
 
     if (!username)
     {
         return (
-            <main>
+            <main className={styles.cartPage}>
                 <h1>Shopping Cart</h1>
                 <p>You need to log in to view your shopping cart.</p>
                 <Link href='/login'>Go to Login</Link>
@@ -349,7 +350,7 @@ export default function Cart (): React.ReactElement
     }
 
     return (
-        <main>
+        <main className={styles.cartPage}>
             <h1>Shopping Cart</h1>
 
             {errorMessage && <p role='alert'>{errorMessage}</p>}

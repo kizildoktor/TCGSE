@@ -1,3 +1,4 @@
+import styles from '@/styles/cardActions.module.scss';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuthContext } from '@/context/authContext';
@@ -112,7 +113,7 @@ export default function CardActions ({ card }: CardActionsProps): React.ReactEle
     }
 
     return (
-        <div>
+        <div className={styles.actions}>
             <div>
                 <button
                     type='button'
