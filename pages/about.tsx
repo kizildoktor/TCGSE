@@ -73,7 +73,7 @@ export default function About (): React.ReactElement
                     <article id='member-six' className={`${styles.memberCard} ${styles.memberSix}`}>
                         <h3>About Nailah</h3>
                         <p>
-                            Hi my name is Nailah and I am a Computer Science major here at Delaware Tech. My main role of the project is helping with scoping and deciding which features would be feasible for our current project. I&apos;m also responsible for [insert remaining responsibilities that needs to be tended to.] A very important skill I learned from this project is team collaboration and making sure I properly reach out to my team, especially when I have questions. Outside of class, I enjoy traveling, reading, and exercising.
+                            Hi my name is Nailah and I am a Computer Science major here at Delaware Tech. My main role in this project involved helping define the project scope, identifying which features would be feasible given our time and resources, and assisting with team coordination. This included considering the practicality of proposed features and helping establish realistic goals for our project. One of the most important skills I developed throughout this project was team collaboration. I learned the importance of maintaining communication with my teammates, asking questions when clarification was needed, and making sure that we were working toward a shared goal. Outside of class, I enjoy traveling, reading, and exercising.
                         </p>
                     </article>
                 </div>
